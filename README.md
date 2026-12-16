@@ -4,7 +4,9 @@
 [![rank](https://make.fun/badge/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260/jokelord45/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260/rank.svg)](https://make.fun/bounty/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260)
 [![reward](https://make.fun/badge/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260/jokelord45/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260/reward.svg)](https://make.fun/bounty/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260?utm_source=github&utm_medium=readme&utm_campaign=u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260)
 
-A tiny Python program that writes one funny one-liner — a dentist visit where the bleeding gums testify against the flossing lie — to `/output/entry.txt`.
+A tiny Python program that writes one funny one-liner — a dentist visit where the gums ask to testify against the flossing lie — to `/output/entry.txt` (one sentence, 1–200 characters, validated before writing).
+
+Bounty: https://make.fun/c/u-bigdih-one-liner-laughs-a-beginner-s-joke-bounty-4c104260
 
 ## Run it
 

@@ -1,49 +1,53 @@
-"""One-Liner Laughs entry: a single funny one-liner written to /output/entry.txt.
+# SPDX-License-Identifier: MIT
+"""One-Liner Laughs: write one short joke to /output/entry.txt.
 
-Candidates drafted and weighed against the judge brief (single short sentence,
-real twist, clear quick punchline, economical, fresh and relatable):
+Drafting notes (judge brief: one short sentence, light humour, lands fast):
+- GPS "recalculating" excuse: relatable, but the setup eats the punchline.
+- Procrastination book never opened: clean, but close to a stock line.
+- Houseplants committed to minimalism: cute image, softer twist.
+- Dentist/floss lie: a specific scene everyone knows, and the betrayal
+  can land in the final word if the sentence stays economical.
 
-1. "Sorry I'm late; my GPS kept saying 'recalculating,' so I pulled over to
-   give it the emotional support it clearly needed."
-   - Good excuse, but the setup is long and GPS jokes are crowded.
-2. "My GPS says 'recalculating' when it's lost, which is exactly what I say
-   when my boss asks for an update."
-   - Tight and relatable, still a tech/office line many entrants may echo.
-3. "I bought a book on procrastination six months ago and I'm proud to say
-   I still haven't opened it."
-   - Clean, but close to a stock line.
-4. "My houseplants aren't dead, they're just very committed to the
-   minimalist aesthetic."
-   - Cute image, softer punchline.
-5. "My dentist asked if I floss, I lied, and my bleeding gums immediately
-   testified against me."
-   - WINNER: one sentence, no wasted words, a specific relatable scene,
-     and the twist lands on the final phrase -- the gums become a courtroom
-     witness betraying the lie. It reads cleanly out loud and avoids the
-     crowded tech/coffee/adulting stock lines.
+Chosen line keeps the dentist scene but cuts it to one breath: the lie
+is told, then the gums volunteer as a witness. Second pass swapped
+"floss" for "flossed" (the question is about habit, the answer is the
+lie) and dropped "immediately" -- "asked to testify" lands harder as
+the last three words than a longer courtroom phrase. No tech, coffee,
+or adulting stock material, nothing mean, one full stop.
 """
 
 import os
+import pathlib
+import sys
 
 ENTRY = (
-    "My dentist asked if I floss, I lied, and my bleeding gums "
-    "immediately testified against me."
+    "My dentist asked if I flossed; I said yes, and my gums "
+    "asked to testify."
 )
 
-# Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
-# not only white space. This is also a single sentence (one full stop,
-# no line breaks), so the judge reads exactly one clean one-liner.
-assert 1 <= len(ENTRY) <= 200, len(ENTRY)
-assert ENTRY.strip() == ENTRY
-assert "\n" not in ENTRY and "\r" not in ENTRY
-assert ENTRY.count(".") == 1 and ENTRY.endswith(".")
+
+def validate(text: str) -> str:
+    """Enforce the gate before writing: one line, 1-200 UTF-8 chars."""
+    if not 1 <= len(text) <= 200:
+        raise ValueError(f"entry is {len(text)} chars, gate is 1-200")
+    if text != text.strip() or not text.strip():
+        raise ValueError("entry must not be blank or carry edge whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be a single sentence")
+    text.encode("utf-8")
+    return text
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+def main() -> int:
+    text = validate(ENTRY)
+    out_dir = pathlib.Path(os.environ.get("OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(text, encoding="utf-8")
+    print(f"{len(text)} chars: {text}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
