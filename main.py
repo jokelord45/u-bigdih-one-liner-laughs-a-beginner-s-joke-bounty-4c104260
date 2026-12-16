@@ -31,9 +31,11 @@ ENTRY = (
 )
 
 # Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
-# not only white space. This is also a single sentence (one full stop).
+# not only white space. This is also a single sentence (one full stop,
+# no line breaks), so the judge reads exactly one clean one-liner.
 assert 1 <= len(ENTRY) <= 200, len(ENTRY)
-assert ENTRY.strip()
+assert ENTRY.strip() == ENTRY
+assert "\n" not in ENTRY and "\r" not in ENTRY
 assert ENTRY.count(".") == 1 and ENTRY.endswith(".")
 
 
